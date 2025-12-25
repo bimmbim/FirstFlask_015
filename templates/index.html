@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flask POST Example</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h2>Metode Flask POST</h2>
+
+      <form id="myForm">
+        <div class="form-group">
+          <label for="inputData">Input Data:</label>
+          <input
+            type="text"
+            id="inputData"
+            name="inputData"
+            placeholder="Isi Adalah Pokoknya.."
+          />
+        </div>
+
+        <button type="submit">Kirim</button>
+      </form>
+
+      <div id="resultLabel"></div>
+    </div>
+
+    <script>
+      document
+        .getElementById("myForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const formData = new FormData(this);
+          const resultLabel = document.getElementById("resultLabel");
+
+          fetch("/process", {
+            method: "POST",
+            body: formData,
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              resultLabel.style.display = "block";
+              resultLabel.textContent = data.message;
+
+              if (data.status === "success") {
+                resultLabel.className = "success";
+              } else {
+                resultLabel.className = "error";
+              }
+            })
+            .catch((error) => {
+              resultLabel.style.display = "block";
+              resultLabel.className = "error";
+              resultLabel.textContent = "Terjadi kesalahan: " + error;
+            });
+        });
+    </script>
+  </body>
+</html>
